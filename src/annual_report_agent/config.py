@@ -56,6 +56,14 @@ class ProjectConfig:
     def generated_report_dir(self) -> Path:
         return self.root / "reports" / "generated"
 
+    @property
+    def search_index_dir(self) -> Path:
+        return self.root / "data" / "search_index"
+
+    @property
+    def model_cache_dir(self) -> Path:
+        return self.root / ".cache" / "fastembed"
+
 
 def load_config(root: Path | None = None) -> ProjectConfig:
     project_root = root or Path(__file__).resolve().parents[2]
@@ -67,4 +75,3 @@ def load_config(root: Path | None = None) -> ProjectConfig:
         entity=EntitySpec(**payload["entity"]),
         reports=tuple(ReportSpec(**item) for item in payload["reports"]),
     )
-

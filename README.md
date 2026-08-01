@@ -23,6 +23,10 @@ PostgreSQL
    ├─ report_tables / table_cells
    └─ financial_facts / quality_checks
         │
+        ├─ 中文 BM25 + 精确短语
+        ├─ 本地 BGE 中文向量索引
+        └─ 本地 BGE Cross-Encoder 重排
+        │
         ▼
 原始 PDF、Markdown、JSONL、CSV 与可回放 SQL
 ```
@@ -34,7 +38,8 @@ PostgreSQL
 - 五年年报总览、核心指标卡片和趋势图。
 - 指标跨年查询，区分报告期、合并口径和单位。
 - 点击任意数据打开证据抽屉，展示原始值、标准化值、表格位置及 PDF 页链接。
-- Agent 工具：财务事实查询、跨年比较、证据读取、正文检索和确定性计算。
+- Agent 工具：财务事实查询、跨年比较、证据读取、混合正文检索和确定性计算。
+- 正文检索：BM25 Top 30 + 精确短语 + 本地向量 Top 30，去重并进行可解释融合，再由本地 Cross-Encoder 将 Top 24 重排为 Top 5–10；模型不可用时自动降级到融合排序。
 - Agent 回答中的证据引用和工具轨迹。
 - PostgreSQL 只读查询、参数化 SQL 和路径安全检查。
 - 原始 PDF、处理产物、建表 SQL 和完整数据 SQL 均保留。
@@ -57,6 +62,7 @@ data/processed/CATL_<year>/
 data/staging/postgres/*.csv         PostgreSQL COPY 数据
 data/staging/postgres/001_schema.sql 建表 SQL
 data/staging/postgres/002_data.sql   完整数据 SQL
+data/search_index/                   本地中文语义向量（生成物）
 reports/generated/                  数据质量与审计报告
 database/sample_queries.sql         示例查询
 ```
@@ -69,6 +75,9 @@ database/sample_queries.sql         示例查询
 $env:DATABASE_URL='postgresql://postgres@127.0.0.1:5432/annual_reports'
 $env:PGPASSWORD='<你的 PostgreSQL 密码>'
 $env:DEEPSEEK_API_KEY='<你的 DeepSeek API Key>'
+$env:EMBEDDING_MODEL='BAAI/bge-small-zh-v1.5'
+$env:RERANKER_MODEL='BAAI/bge-reranker-base'
+$env:RERANK_CANDIDATE_K='24'
 ```
 
 模型默认使用 `deepseek-v4-pro` 并开启 thinking。可以通过 `DEEPSEEK_MODEL` 覆盖。密钥只通过环境变量读取，不要写进代码或提交到版本库。
@@ -117,6 +126,7 @@ uv run python scripts/check_financial_facts_nav.py
 ```powershell
 $env:PGPASSWORD='<你的 PostgreSQL 密码>'
 uv run python scripts/check_api.py
+uv run python scripts/check_hybrid_search.py
 ```
 
 ## 数据处理与回放
@@ -133,6 +143,25 @@ uv run annual-report-data all
 uv run annual-report-data process
 uv run annual-report-data validate
 ```
+
+数据处理完成后生成本地、无 API Key 的中文语义索引：
+
+```powershell
+uv run annual-report-data build-search-index
+```
+
+检索时先把 14,846 个 PDF 行级正文块合并为页内上下文块，再执行
+BM25、精确短语和 512 维 BGE 中文向量召回。索引与正文语料 SHA-256
+不一致时，后端会拒绝使用过期向量并提示重建。
+
+三路候选先按命中排名和查询词覆盖率进行确定性融合，再把融合后的
+Top 24 交给 `BAAI/bge-reranker-base` Cross-Encoder 阅读“问题 + 年份 +
+原文”并重排。最终名次按 `0.55 / √Reranker名次 + 0.45 / √融合名次`
+计算，避免语义模型单独覆盖精确证据。结果同时保留 `fusion_score`、
+`fusion_rank`、`reranker_score`、`reranker_rank`、`final_rank_score`
+和 `ranking_stage`。Reranker 首次使用
+会下载约 1.04 GB 的本地 ONNX 模型；加载或推理失败时不会中断搜索，而是
+使用可解释融合结果降级返回。
 
 将数据加载到已有 PostgreSQL：
 
@@ -158,7 +187,7 @@ psql $env:DATABASE_URL -f data/staging/postgres/002_data.sql
 | `GET` | `/api/metrics/{concept_id}` | 指标跨年趋势 |
 | `GET` | `/api/facts/{fact_id}/evidence` | 单条事实与原始表格证据 |
 | `GET` | `/api/tables/{table_id}` | 原表内容与单元格 |
-| `GET` | `/api/search` | 检索年报正文 |
+| `GET` | `/api/search` | BM25、精确短语、向量召回和重排后的正文 |
 | `POST` | `/api/calculate` | 可复核的差额、比率和增长率计算 |
 | `POST` | `/api/agent/chat` | Agent 多轮工具调用 |
 | `GET` | `/api/documents/{id}/pdf` | 原始 PDF，可带 `#page=` 定位 |

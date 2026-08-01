@@ -239,7 +239,10 @@ class AnnualReportToolkit:
                 "type": "function",
                 "function": {
                     "name": "search_report_text",
-                    "description": "在年报正文中检索关键词，返回段落与 PDF 页码。",
+                    "description": (
+                        "使用中文 BM25、精确短语和本地向量混合检索年报正文，"
+                        "经去重重排后返回最相关段落与 PDF 页码。"
+                    ),
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -254,9 +257,9 @@ class AnnualReportToolkit:
                             },
                             "limit": {
                                 "type": "integer",
-                                "minimum": 1,
+                                "minimum": 5,
                                 "maximum": 10,
-                                "default": 5,
+                                "default": 8,
                             },
                         },
                         "required": ["query"],
@@ -409,7 +412,7 @@ class AnnualReportToolkit:
             rows = self._data.search(
                 query=query,
                 years=_valid_years(arguments.get("years") or []),
-                limit=min(10, max(1, int(arguments.get("limit", 5)))),
+                limit=min(10, max(5, int(arguments.get("limit", 8)))),
             )
             return {"matches": rows, "count": len(rows)}
         if name == "calculate":
@@ -637,6 +640,20 @@ def _tool_summary(name: str, result: dict[str, Any]) -> str:
         return (
             f"返回 {result['fact_count']} 条事实和 "
             f"{result['evidence_count']} 条原文证据"
+        )
+    if name == "search_report_text":
+        matches = result.get("matches") or []
+        reranked_count = sum(
+            1 for match in matches if match.get("reranker_applied")
+        )
+        if reranked_count:
+            return (
+                f"返回 {result['count']} 条原文，"
+                f"本地 Cross-Encoder 已重排 {reranked_count} 条结果"
+            )
+        return (
+            f"返回 {result['count']} 条原文，"
+            "Reranker 不可用，已使用可解释融合降级"
         )
     if "count" in result:
         return f"返回 {result['count']} 条记录"

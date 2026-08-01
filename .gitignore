@@ -8,6 +8,7 @@ frontend/node_modules/
 frontend/dist/
 data/raw/pdfs/*.pdf
 data/processed/
+data/search_index/
 data/staging/postgres/*.csv
 data/staging/postgres/staging_manifest.json
 reports/generated/

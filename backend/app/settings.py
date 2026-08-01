@@ -13,6 +13,11 @@ class Settings:
     deepseek_base_url: str
     deepseek_model: str
     cors_origins: tuple[str, ...]
+    embedding_model: str = "BAAI/bge-small-zh-v1.5"
+    reranker_model: str = "BAAI/bge-reranker-base"
+    rerank_candidate_k: int = 24
+    search_index_dir: Path | None = None
+    embedding_cache_dir: Path | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -37,4 +42,27 @@ class Settings:
             ).rstrip("/"),
             deepseek_model=os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro"),
             cors_origins=origins,
+            embedding_model=os.getenv(
+                "EMBEDDING_MODEL", "BAAI/bge-small-zh-v1.5"
+            ),
+            reranker_model=os.getenv(
+                "RERANKER_MODEL", "BAAI/bge-reranker-base"
+            ),
+            rerank_candidate_k=max(
+                10,
+                int(os.getenv("RERANK_CANDIDATE_K", "24")),
+            ),
+            search_index_dir=_project_path(
+                project_root,
+                os.getenv("SEARCH_INDEX_DIR", "data/search_index"),
+            ),
+            embedding_cache_dir=_project_path(
+                project_root,
+                os.getenv("EMBEDDING_CACHE_DIR", ".cache/fastembed"),
+            ),
         )
+
+
+def _project_path(project_root: Path, value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else project_root / path

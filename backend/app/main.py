@@ -39,7 +39,13 @@ def create_app(
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         data_module = data or PostgresAnnualReportData(
-            app_settings.database_url, app_settings.project_root
+            app_settings.database_url,
+            app_settings.project_root,
+            embedding_model=app_settings.embedding_model,
+            reranker_model=app_settings.reranker_model,
+            rerank_candidate_k=app_settings.rerank_candidate_k,
+            search_index_dir=app_settings.search_index_dir,
+            embedding_cache_dir=app_settings.embedding_cache_dir,
         )
         if model is not None:
             model_module = model
@@ -155,12 +161,23 @@ def create_app(
         request: Request,
         q: str = Query(min_length=1, max_length=100),
         year: list[int] = Query(default=[]),
-        limit: int = Query(default=10, ge=1, le=30),
+        limit: int = Query(default=8, ge=5, le=10),
     ) -> dict[str, Any]:
         rows = request.app.state.data.search(
             query=q, years=year, limit=limit
         )
-        return {"matches": rows, "count": len(rows)}
+        return {
+            "matches": rows,
+            "count": len(rows),
+            "strategy": (
+                rows[0]["retrieval_strategy"]
+                if rows
+                else (
+                    "bm25+exact_phrase+dense_vector"
+                    "+rank_fusion+cross_encoder_rerank"
+                )
+            ),
+        }
 
     @application.post("/api/calculate")
     def calculate(

@@ -4,13 +4,19 @@ from contextlib import contextmanager
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
-import re
 from typing import Any, Iterator, Protocol
 
 import psycopg
 from psycopg.rows import dict_row
 
+from annual_report_agent.chunking import build_search_chunks
+
 from .catalog import CORE_CONCEPTS, CONCEPTS, concept_payload
+from .retrieval import (
+    DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_RERANKER_MODEL,
+    HybridRetriever,
+)
 
 
 class AnnualReportData(Protocol):
@@ -42,9 +48,29 @@ class AnnualReportData(Protocol):
 class PostgresAnnualReportData:
     """Deep data module: callers never build SQL or reconstruct evidence links."""
 
-    def __init__(self, dsn: str, project_root: Path):
+    def __init__(
+        self,
+        dsn: str,
+        project_root: Path,
+        *,
+        embedding_model: str = DEFAULT_EMBEDDING_MODEL,
+        reranker_model: str = DEFAULT_RERANKER_MODEL,
+        rerank_candidate_k: int = 24,
+        search_index_dir: Path | None = None,
+        embedding_cache_dir: Path | None = None,
+    ):
         self._dsn = dsn
         self._project_root = project_root.resolve()
+        self._retriever = HybridRetriever(
+            corpus_loader=self._search_corpus,
+            index_dir=search_index_dir
+            or self._project_root / "data" / "search_index",
+            model_name=embedding_model,
+            reranker_model_name=reranker_model,
+            rerank_candidate_k=rerank_candidate_k,
+            model_cache_dir=embedding_cache_dir
+            or self._project_root / ".cache" / "fastembed",
+        )
 
     @contextmanager
     def _connection(self) -> Iterator[psycopg.Connection]:
@@ -66,7 +92,10 @@ class PostgresAnnualReportData:
                     pg_size_pretty(pg_database_size(current_database())) AS size
                 """
             ).fetchone()
-        return _json_safe(row)
+        return {
+            **_json_safe(row),
+            "retrieval": self._retriever.status(),
+        }
 
     def overview(self) -> dict[str, Any]:
         with self._connection() as connection:
@@ -271,18 +300,19 @@ class PostgresAnnualReportData:
     def search(
         self, *, query: str, years: list[int], limit: int
     ) -> list[dict[str, Any]]:
-        terms = _search_terms(query)
-        conditions = ["cb.content ILIKE ANY(%s)"]
-        parameters: list[Any] = [[f"%{term}%" for term in terms]]
-        if years:
-            conditions.append("f.report_year = ANY(%s)")
-            parameters.append(years)
-        parameters.append(f"%{query}%")
-        parameters.append(limit)
-        sql = f"""
+        return self._retriever.search(
+            query=query,
+            years=years,
+            limit=limit,
+        )
+
+    def _search_corpus(self) -> list[dict[str, Any]]:
+        sql = """
             SELECT
                 f.report_year,
+                cb.page_id,
                 cb.block_id,
+                cb.block_index,
                 cb.block_type,
                 cb.content,
                 cb.source_anchor,
@@ -293,25 +323,11 @@ class PostgresAnnualReportData:
             JOIN annual_report.source_documents AS sd
               ON sd.document_id = p.document_id
             JOIN annual_report.filings AS f ON f.filing_id = sd.filing_id
-            WHERE {" AND ".join(conditions)}
-            ORDER BY
-                CASE WHEN cb.content ILIKE %s THEN 0 ELSE 1 END,
-                f.report_year DESC,
-                p.page_number
-            LIMIT %s
+            ORDER BY cb.block_id
         """
         with self._connection() as connection:
-            rows = connection.execute(sql, parameters).fetchall()
-        return [
-            {
-                **_json_safe(row),
-                "pdf_url": (
-                    f"/api/documents/{row['document_id']}/pdf"
-                    f"#page={row['page_number']}"
-                ),
-            }
-            for row in rows
-        ]
+            rows = connection.execute(sql).fetchall()
+        return build_search_chunks(_json_safe(rows))
 
     def document_path(self, document_id: str) -> Path | None:
         with self._connection() as connection:
@@ -331,15 +347,6 @@ class PostgresAnnualReportData:
         except ValueError:
             return None
         return resolved if resolved.is_file() else None
-
-
-def _search_terms(query: str) -> list[str]:
-    terms = [
-        term.strip()
-        for term in re.split(r"[\s,，、;；:：]+", query)
-        if len(term.strip()) >= 2
-    ]
-    return list(dict.fromkeys(terms)) or [query.strip()]
 
 
 def _fact_payload(row: dict[str, Any]) -> dict[str, Any]:

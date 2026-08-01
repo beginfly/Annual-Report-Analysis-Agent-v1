@@ -55,7 +55,7 @@ class CalculationRequest(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=100)
     years: list[int] = Field(default_factory=list, max_length=10)
-    limit: int = Field(default=10, ge=1, le=30)
+    limit: int = Field(default=8, ge=5, le=10)
 
 
 JsonObject = dict[str, Any]
