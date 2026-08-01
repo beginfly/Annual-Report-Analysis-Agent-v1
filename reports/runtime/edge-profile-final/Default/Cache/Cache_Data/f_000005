@@ -1,0 +1,285 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/EvidencePanel.vue");import { defineComponent as _defineComponent } from "/node_modules/.vite/deps/vue.js?v=c14ac6c3";
+const _sfc_main = /* @__PURE__ */ _defineComponent({
+  __name: "EvidencePanel",
+  props: {
+    evidence: { type: [Object, null], required: true },
+    loading: { type: Boolean, required: true }
+  },
+  emits: ["close"],
+  setup(__props, { expose: __expose, emit: __emit }) {
+    __expose();
+    const emit = __emit;
+    function formatValue(value) {
+      if (!value) return "—";
+      return Number(value).toLocaleString("zh-CN", { maximumFractionDigits: 4 });
+    }
+    const __returned__ = { emit, formatValue };
+    Object.defineProperty(__returned__, "__isScriptSetup", { enumerable: false, value: true });
+    return __returned__;
+  }
+});
+import { createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, openBlock as _openBlock, createElementBlock as _createElementBlock, createCommentVNode as _createCommentVNode, toDisplayString as _toDisplayString, Fragment as _Fragment, withModifiers as _withModifiers, Transition as _Transition, withCtx as _withCtx, createBlock as _createBlock } from "/node_modules/.vite/deps/vue.js?v=c14ac6c3";
+const _hoisted_1 = {
+  class: "evidence-drawer",
+  "aria-label": "原文证据"
+};
+const _hoisted_2 = { class: "drawer-header" };
+const _hoisted_3 = {
+  key: 0,
+  class: "drawer-loading"
+};
+const _hoisted_4 = { class: "evidence-highlight" };
+const _hoisted_5 = { class: "year-chip" };
+const _hoisted_6 = { class: "evidence-grid" };
+const _hoisted_7 = { class: "anchor-box" };
+const _hoisted_8 = ["href"];
+const _hoisted_9 = { class: "drawer-note" };
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return _openBlock(), _createBlock(_Transition, { name: "drawer" }, {
+    default: _withCtx(() => [
+      $props.evidence || $props.loading ? (_openBlock(), _createElementBlock("div", {
+        key: 0,
+        class: "evidence-overlay",
+        onClick: _cache[1] || (_cache[1] = _withModifiers(($event) => $setup.emit("close"), ["self"]))
+      }, [
+        _createElementVNode("aside", _hoisted_1, [
+          _createElementVNode("header", _hoisted_2, [
+            _cache[2] || (_cache[2] = _createElementVNode(
+              "div",
+              null,
+              [
+                _createElementVNode("span", { class: "eyebrow" }, "SOURCE EVIDENCE"),
+                _createElementVNode("h2", null, "原文证据")
+              ],
+              -1
+              /* CACHED */
+            )),
+            _createElementVNode("button", {
+              class: "icon-button",
+              "aria-label": "关闭",
+              onClick: _cache[0] || (_cache[0] = ($event) => $setup.emit("close"))
+            }, "×")
+          ]),
+          $props.loading ? (_openBlock(), _createElementBlock("div", _hoisted_3, [..._cache[3] || (_cache[3] = [
+            _createElementVNode(
+              "span",
+              { class: "spinner" },
+              null,
+              -1
+              /* CACHED */
+            ),
+            _createTextVNode(
+              " 正在读取证据链… ",
+              -1
+              /* CACHED */
+            )
+          ])])) : $props.evidence ? (_openBlock(), _createElementBlock(
+            _Fragment,
+            { key: 1 },
+            [
+              _createElementVNode("section", _hoisted_4, [
+                _createElementVNode(
+                  "span",
+                  _hoisted_5,
+                  _toDisplayString($props.evidence.report_year) + " 年报",
+                  1
+                  /* TEXT */
+                ),
+                _createElementVNode(
+                  "h3",
+                  null,
+                  _toDisplayString($props.evidence.concept_label),
+                  1
+                  /* TEXT */
+                ),
+                _createElementVNode(
+                  "strong",
+                  null,
+                  _toDisplayString($setup.formatValue($props.evidence.normalized_value)),
+                  1
+                  /* TEXT */
+                ),
+                _createElementVNode(
+                  "small",
+                  null,
+                  _toDisplayString($props.evidence.normalized_unit === "CNY" ? "人民币元" : $props.evidence.normalized_unit),
+                  1
+                  /* TEXT */
+                )
+              ]),
+              _createElementVNode("dl", _hoisted_6, [
+                _createElementVNode("div", null, [
+                  _cache[4] || (_cache[4] = _createElementVNode(
+                    "dt",
+                    null,
+                    "原始标签",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    _toDisplayString($props.evidence.raw_label),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                _createElementVNode("div", null, [
+                  _cache[5] || (_cache[5] = _createElementVNode(
+                    "dt",
+                    null,
+                    "原始披露",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    _toDisplayString($props.evidence.raw_value) + " " + _toDisplayString($props.evidence.raw_unit),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                _createElementVNode("div", null, [
+                  _cache[6] || (_cache[6] = _createElementVNode(
+                    "dt",
+                    null,
+                    "报表口径",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    _toDisplayString($props.evidence.statement_scope === "consolidated" ? "合并" : "母公司"),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                _createElementVNode("div", null, [
+                  _cache[7] || (_cache[7] = _createElementVNode(
+                    "dt",
+                    null,
+                    "期间",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    _toDisplayString($props.evidence.period_end),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                _createElementVNode("div", null, [
+                  _cache[8] || (_cache[8] = _createElementVNode(
+                    "dt",
+                    null,
+                    "PDF 定位",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    "第 " + _toDisplayString($props.evidence.page_number) + " 页 · r" + _toDisplayString($props.evidence.row_index) + "c" + _toDisplayString($props.evidence.column_index),
+                    1
+                    /* TEXT */
+                  )
+                ]),
+                _createElementVNode("div", null, [
+                  _cache[9] || (_cache[9] = _createElementVNode(
+                    "dt",
+                    null,
+                    "验证状态",
+                    -1
+                    /* CACHED */
+                  )),
+                  _createElementVNode(
+                    "dd",
+                    null,
+                    _toDisplayString($props.evidence.verification_status),
+                    1
+                    /* TEXT */
+                  )
+                ])
+              ]),
+              _createElementVNode("section", _hoisted_7, [
+                _cache[10] || (_cache[10] = _createElementVNode(
+                  "span",
+                  null,
+                  "可复核来源锚点",
+                  -1
+                  /* CACHED */
+                )),
+                _createElementVNode(
+                  "code",
+                  null,
+                  _toDisplayString($props.evidence.source_anchor),
+                  1
+                  /* TEXT */
+                )
+              ]),
+              _createElementVNode("a", {
+                class: "primary-link",
+                href: $props.evidence.pdf_url,
+                target: "_blank",
+                rel: "noreferrer"
+              }, [
+                _createTextVNode(
+                  " 打开官方 PDF 第 " + _toDisplayString($props.evidence.page_number) + " 页 ",
+                  1
+                  /* TEXT */
+                ),
+                _cache[11] || (_cache[11] = _createElementVNode(
+                  "span",
+                  null,
+                  "↗",
+                  -1
+                  /* CACHED */
+                ))
+              ], 8, _hoisted_8),
+              _createElementVNode("p", _hoisted_9, [
+                _cache[12] || (_cache[12] = _createTextVNode(
+                  " SHA-256：",
+                  -1
+                  /* CACHED */
+                )),
+                _createElementVNode(
+                  "code",
+                  null,
+                  _toDisplayString($props.evidence.sha256),
+                  1
+                  /* TEXT */
+                )
+              ])
+            ],
+            64
+            /* STABLE_FRAGMENT */
+          )) : _createCommentVNode("v-if", true)
+        ])
+      ])) : _createCommentVNode("v-if", true)
+    ]),
+    _: 1
+    /* STABLE */
+  });
+}
+_sfc_main.__hmrId = "185f1822";
+typeof __VUE_HMR_RUNTIME__ !== "undefined" && __VUE_HMR_RUNTIME__.createRecord(_sfc_main.__hmrId, _sfc_main);
+import.meta.hot.on("file-changed", ({ file }) => {
+  __VUE_HMR_RUNTIME__.CHANGED_FILE = file;
+});
+import.meta.hot.accept((mod) => {
+  if (!mod) return;
+  const { default: updated, _rerender_only } = mod;
+  if (_rerender_only) {
+    __VUE_HMR_RUNTIME__.rerender(updated.__hmrId, updated.render);
+  } else {
+    __VUE_HMR_RUNTIME__.reload(updated.__hmrId, updated);
+  }
+});
+import _export_sfc from "/@id/__x00__plugin-vue:export-helper";
+export default /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__file", "D:/桌面/其他/年报/Annual Report Analysis Agent/frontend/src/components/EvidencePanel.vue"]]);
+
+//# sourceMappingURL=data:application/json;base64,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W10sInNvdXJjZXMiOlsiRXZpZGVuY2VQYW5lbC52dWUiXSwic291cmNlc0NvbnRlbnQiOlsiPHNjcmlwdCBzZXR1cCBsYW5nPVwidHNcIj5cbmltcG9ydCB0eXBlIHsgRXZpZGVuY2UgfSBmcm9tIFwiLi4vdHlwZXNcIjtcblxuZGVmaW5lUHJvcHM8e1xuICBldmlkZW5jZTogRXZpZGVuY2UgfCBudWxsO1xuICBsb2FkaW5nOiBib29sZWFuO1xufT4oKTtcblxuY29uc3QgZW1pdCA9IGRlZmluZUVtaXRzPHtcbiAgY2xvc2U6IFtdO1xufT4oKTtcblxuZnVuY3Rpb24gZm9ybWF0VmFsdWUodmFsdWU/OiBzdHJpbmcpOiBzdHJpbmcge1xuICBpZiAoIXZhbHVlKSByZXR1cm4gXCLigJRcIjtcbiAgcmV0dXJuIE51bWJlcih2YWx1ZSkudG9Mb2NhbGVTdHJpbmcoXCJ6aC1DTlwiLCB7IG1heGltdW1GcmFjdGlvbkRpZ2l0czogNCB9KTtcbn1cbjwvc2NyaXB0PlxuXG48dGVtcGxhdGU+XG4gIDxUcmFuc2l0aW9uIG5hbWU9XCJkcmF3ZXJcIj5cbiAgICA8ZGl2IHYtaWY9XCJldmlkZW5jZSB8fCBsb2FkaW5nXCIgY2xhc3M9XCJldmlkZW5jZS1vdmVybGF5XCIgQGNsaWNrLnNlbGY9XCJlbWl0KCdjbG9zZScpXCI+XG4gICAgICA8YXNpZGUgY2xhc3M9XCJldmlkZW5jZS1kcmF3ZXJcIiBhcmlhLWxhYmVsPVwi5Y6f5paH6K+B5o2uXCI+XG4gICAgICAgIDxoZWFkZXIgY2xhc3M9XCJkcmF3ZXItaGVhZGVyXCI+XG4gICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzPVwiZXllYnJvd1wiPlNPVVJDRSBFVklERU5DRTwvc3Bhbj5cbiAgICAgICAgICAgIDxoMj7ljp/mlofor4Hmja48L2gyPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgIDxidXR0b24gY2xhc3M9XCJpY29uLWJ1dHRvblwiIGFyaWEtbGFiZWw9XCLlhbPpl61cIiBAY2xpY2s9XCJlbWl0KCdjbG9zZScpXCI+w5c8L2J1dHRvbj5cbiAgICAgICAgPC9oZWFkZXI+XG5cbiAgICAgICAgPGRpdiB2LWlmPVwibG9hZGluZ1wiIGNsYXNzPVwiZHJhd2VyLWxvYWRpbmdcIj5cbiAgICAgICAgICA8c3BhbiBjbGFzcz1cInNwaW5uZXJcIiAvPlxuICAgICAgICAgIOato+WcqOivu+WPluivgeaNrumTvuKAplxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8dGVtcGxhdGUgdi1lbHNlLWlmPVwiZXZpZGVuY2VcIj5cbiAgICAgICAgICA8c2VjdGlvbiBjbGFzcz1cImV2aWRlbmNlLWhpZ2hsaWdodFwiPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3M9XCJ5ZWFyLWNoaXBcIj57eyBldmlkZW5jZS5yZXBvcnRfeWVhciB9fSDlubTmiqU8L3NwYW4+XG4gICAgICAgICAgICA8aDM+e3sgZXZpZGVuY2UuY29uY2VwdF9sYWJlbCB9fTwvaDM+XG4gICAgICAgICAgICA8c3Ryb25nPnt7IGZvcm1hdFZhbHVlKGV2aWRlbmNlLm5vcm1hbGl6ZWRfdmFsdWUpIH19PC9zdHJvbmc+XG4gICAgICAgICAgICA8c21hbGw+e3sgZXZpZGVuY2Uubm9ybWFsaXplZF91bml0ID09PSBcIkNOWVwiID8gXCLkurrmsJHluIHlhYNcIiA6IGV2aWRlbmNlLm5vcm1hbGl6ZWRfdW5pdCB9fTwvc21hbGw+XG4gICAgICAgICAgPC9zZWN0aW9uPlxuXG4gICAgICAgICAgPGRsIGNsYXNzPVwiZXZpZGVuY2UtZ3JpZFwiPlxuICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgPGR0PuWOn+Wni+agh+etvjwvZHQ+XG4gICAgICAgICAgICAgIDxkZD57eyBldmlkZW5jZS5yYXdfbGFiZWwgfX08L2RkPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICA8ZGl2PlxuICAgICAgICAgICAgICA8ZHQ+5Y6f5aeL5oqr6ZyyPC9kdD5cbiAgICAgICAgICAgICAgPGRkPnt7IGV2aWRlbmNlLnJhd192YWx1ZSB9fSB7eyBldmlkZW5jZS5yYXdfdW5pdCB9fTwvZGQ+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgIDxkaXY+XG4gICAgICAgICAgICAgIDxkdD7miqXooajlj6PlvoQ8L2R0PlxuICAgICAgICAgICAgICA8ZGQ+e3sgZXZpZGVuY2Uuc3RhdGVtZW50X3Njb3BlID09PSBcImNvbnNvbGlkYXRlZFwiID8gXCLlkIjlubZcIiA6IFwi5q+N5YWs5Y+4XCIgfX08L2RkPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICA8ZGl2PlxuICAgICAgICAgICAgICA8ZHQ+5pyf6Ze0PC9kdD5cbiAgICAgICAgICAgICAgPGRkPnt7IGV2aWRlbmNlLnBlcmlvZF9lbmQgfX08L2RkPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICA8ZGl2PlxuICAgICAgICAgICAgICA8ZHQ+UERGIOWumuS9jTwvZHQ+XG4gICAgICAgICAgICAgIDxkZD7nrKwge3sgZXZpZGVuY2UucGFnZV9udW1iZXIgfX0g6aG1IMK3IHJ7eyBldmlkZW5jZS5yb3dfaW5kZXggfX1je3sgZXZpZGVuY2UuY29sdW1uX2luZGV4IH19PC9kZD5cbiAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgPGR0PumqjOivgeeKtuaAgTwvZHQ+XG4gICAgICAgICAgICAgIDxkZD57eyBldmlkZW5jZS52ZXJpZmljYXRpb25fc3RhdHVzIH19PC9kZD5cbiAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgIDwvZGw+XG5cbiAgICAgICAgICA8c2VjdGlvbiBjbGFzcz1cImFuY2hvci1ib3hcIj5cbiAgICAgICAgICAgIDxzcGFuPuWPr+WkjeaguOadpea6kOmUmueCuTwvc3Bhbj5cbiAgICAgICAgICAgIDxjb2RlPnt7IGV2aWRlbmNlLnNvdXJjZV9hbmNob3IgfX08L2NvZGU+XG4gICAgICAgICAgPC9zZWN0aW9uPlxuXG4gICAgICAgICAgPGEgY2xhc3M9XCJwcmltYXJ5LWxpbmtcIiA6aHJlZj1cImV2aWRlbmNlLnBkZl91cmxcIiB0YXJnZXQ9XCJfYmxhbmtcIiByZWw9XCJub3JlZmVycmVyXCI+XG4gICAgICAgICAgICDmiZPlvIDlrpjmlrkgUERGIOesrCB7eyBldmlkZW5jZS5wYWdlX251bWJlciB9fSDpobVcbiAgICAgICAgICAgIDxzcGFuPuKGlzwvc3Bhbj5cbiAgICAgICAgICA8L2E+XG5cbiAgICAgICAgICA8cCBjbGFzcz1cImRyYXdlci1ub3RlXCI+XG4gICAgICAgICAgICBTSEEtMjU277yaPGNvZGU+e3sgZXZpZGVuY2Uuc2hhMjU2IH19PC9jb2RlPlxuICAgICAgICAgIDwvcD5cbiAgICAgICAgPC90ZW1wbGF0ZT5cbiAgICAgIDwvYXNpZGU+XG4gICAgPC9kaXY+XG4gIDwvVHJhbnNpdGlvbj5cbjwvdGVtcGxhdGU+XG4iXSwiZmlsZSI6IkQ6L+ahjOmdoi/lhbbku5Yv5bm05oqlL0FubnVhbCBSZXBvcnQgQW5hbHlzaXMgQWdlbnQvZnJvbnRlbmQvc3JjL2NvbXBvbmVudHMvRXZpZGVuY2VQYW5lbC52dWUifQ==

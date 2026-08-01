@@ -1,0 +1,46 @@
+{
+  "answer": "## 宁德时代（300750）营业收入及同比增长\n\n### 合并口径营业收入\n\n| 年度 | 营业收入 | 单位 | PDF 证据 |\n|------|----------|------|----------|\n| 2024 年 | 3,620.13 亿 | 千元（合并利润表） | 2024 年报第 119 页 |\n| 2025 年 | 4,237.02 亿 | 千元（合并利润表） | 2025 年报第 116 页 |\n\n**原始值**：2024 年为 362,012,554 千元，2025 年为 423,701,834 千元。\n\n---\n\n### 2025 年同比增长率\n\n**公式**：\n\n\\[\n\\text{增长率} = \\frac{\\text{2025 年营业收入} - \\text{2024 年营业收入}}{|\\text{2024 年营业收入}|} \\times 100\n\\]\n\n**代入**：\n\n\\[\n\\frac{423,701,834\\ \\text{千元} - 362,012,554\\ \\text{千元}}{|362,012,554\\ \\text{千元}|} \\times 100 = \\mathbf{17.04\\%}\n\\]\n\n> 即 2025 年营业收入同比增长 **17.04%**。\n\n---\n\n**证据来源**：\n- 2024 年营业收入：合并利润表，PDF 第 119 页（`fact_715b86770ef51bf64b5f`）\n- 2025 年营业收入：合并利润表，PDF 第 116 页（`fact_02ccca3f1ffd2614fd2f`）",
+  "citations": [
+    {
+      "fact_id": "fact_74abf31e761a67596f3d",
+      "label": "营业收入",
+      "value": "400917044900.0000000000",
+      "unit": "CNY",
+      "report_year": 2023,
+      "page_number": 120,
+      "source_anchor": "annual-report://CN-A-300750-AR-2023-PDF/page/120/table/table_ca46fd3b487f1a9b6762/cell/r1c1",
+      "pdf_url": "/api/documents/CN-A-300750-AR-2023-PDF/pdf#page=120"
+    },
+    {
+      "fact_id": "fact_715b86770ef51bf64b5f",
+      "label": "营业收入",
+      "value": "362012554000.0000000000",
+      "unit": "CNY",
+      "report_year": 2024,
+      "page_number": 119,
+      "source_anchor": "annual-report://CN-A-300750-AR-2024-PDF/page/119/table/table_d3afd4e21bd14c4df2ab/cell/r2c1",
+      "pdf_url": "/api/documents/CN-A-300750-AR-2024-PDF/pdf#page=119"
+    },
+    {
+      "fact_id": "fact_02ccca3f1ffd2614fd2f",
+      "label": "营业收入",
+      "value": "423701834000.0000000000",
+      "unit": "CNY",
+      "report_year": 2025,
+      "page_number": 116,
+      "source_anchor": "annual-report://CN-A-300750-AR-2025-PDF/page/116/table/table_1c53f0e985d106d6031a/cell/r2c1",
+      "pdf_url": "/api/documents/CN-A-300750-AR-2025-PDF/pdf#page=116"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "compare_metric",
+      "summary": "返回 3 条记录"
+    },
+    {
+      "tool": "calculate",
+      "summary": "(left - right) / abs(right) × 100 = 17.0406 %"
+    }
+  ],
+  "model": "deepseek-v4-pro"
+}

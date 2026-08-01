@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: annual_reports
+      POSTGRES_USER: annual_report
+      POSTGRES_PASSWORD: annual_report
+    ports:
+      - "5432:5432"
+    volumes:
+      - annual_report_pgdata:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U annual_report -d annual_reports"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  annual_report_pgdata:
+

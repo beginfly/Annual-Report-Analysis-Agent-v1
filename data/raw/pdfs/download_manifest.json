@@ -1,0 +1,47 @@
+[
+  {
+    "report_year": 2021,
+    "announcement_id": "1213027750",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2022-04-22/1213027750.PDF",
+    "filename": "CATL_2021_annual_report.pdf",
+    "byte_size": 6316659,
+    "sha256": "060a73fa73d896d0dce4ea2215dc4d616f92b60aed64a8c09028430def38a4ca",
+    "status": "downloaded"
+  },
+  {
+    "report_year": 2022,
+    "announcement_id": "1216084559",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-10/1216084559.PDF",
+    "filename": "CATL_2022_annual_report.pdf",
+    "byte_size": 5531730,
+    "sha256": "ac4fa5c3b96956462054986773b0c6129189ba6dcdc257c737f1b398ca7e2a10",
+    "status": "downloaded"
+  },
+  {
+    "report_year": 2023,
+    "announcement_id": "1219313047",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF",
+    "filename": "CATL_2023_annual_report.pdf",
+    "byte_size": 5986207,
+    "sha256": "6081f0377617dddb82f900569d6458c278a7ab26697b34c87684188eac083471",
+    "status": "downloaded"
+  },
+  {
+    "report_year": 2024,
+    "announcement_id": "1222806982",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-15/1222806982.PDF",
+    "filename": "CATL_2024_annual_report.pdf",
+    "byte_size": 2070073,
+    "sha256": "b4f1713d7b821eb076c102711d177fe942ccc2bc8dd171ae5d7a95799a65b0ad",
+    "status": "downloaded"
+  },
+  {
+    "report_year": 2025,
+    "announcement_id": "1225002214",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+    "filename": "CATL_2025_annual_report.pdf",
+    "byte_size": 2043710,
+    "sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+    "status": "downloaded"
+  }
+]

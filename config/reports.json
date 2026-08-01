@@ -1,0 +1,42 @@
+{
+  "entity": {
+    "entity_id": "CN-A-300750",
+    "stock_code": "300750",
+    "stock_exchange": "SZSE",
+    "name": "宁德时代新能源科技股份有限公司",
+    "short_name": "宁德时代"
+  },
+  "reports": [
+    {
+      "report_year": 2021,
+      "announcement_date": "2022-04-22",
+      "announcement_id": "1213027750",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2022-04-22/1213027750.PDF"
+    },
+    {
+      "report_year": 2022,
+      "announcement_date": "2023-03-10",
+      "announcement_id": "1216084559",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-10/1216084559.PDF"
+    },
+    {
+      "report_year": 2023,
+      "announcement_date": "2024-03-16",
+      "announcement_id": "1219313047",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF"
+    },
+    {
+      "report_year": 2024,
+      "announcement_date": "2025-03-15",
+      "announcement_id": "1222806982",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-15/1222806982.PDF"
+    },
+    {
+      "report_year": 2025,
+      "announcement_date": "2026-03-10",
+      "announcement_id": "1225002214",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF"
+    }
+  ]
+}
+

@@ -1,0 +1,13 @@
+.venv/
+.cache/
+.postgres-test/
+__pycache__/
+*.pyc
+.env
+frontend/node_modules/
+frontend/dist/
+data/raw/pdfs/*.pdf
+data/processed/
+data/staging/postgres/*.csv
+data/staging/postgres/staging_manifest.json
+reports/generated/

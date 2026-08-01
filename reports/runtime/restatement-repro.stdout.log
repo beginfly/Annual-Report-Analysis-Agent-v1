@@ -1,0 +1,6 @@
+{
+  "status_code": 502,
+  "payload": {
+    "detail": "Agent exceeded the maximum number of tool rounds"
+  }
+}
